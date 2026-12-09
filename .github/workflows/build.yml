@@ -30,16 +30,30 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p gameasync
-          cp mkxp-web/build/index.html index.html
-          cp mkxp-web/build/mkxp.js mkxp.js
-          cp mkxp-web/build/mkxp.wasm mkxp.wasm
-          cp mkxp-web/extra/rgss.rb gameasync/rgss.rb
-          zip mkxp-web-package.zip \
-            index.html \
-            mkxp.js \
-            mkxp.wasm \
-            gameasync/rgss.rb
+
+          mkdir -p package/gameasync package/js
+
+          cp mkxp-web/build/index.html package/index.html
+          cp mkxp-web/build/mkxp.js package/mkxp.js
+          cp mkxp-web/build/mkxp.wasm package/mkxp.wasm
+          cp mkxp-web/extra/rgss.rb package/gameasync/rgss.rb
+
+          cp mkxp-web/build/js/localforage.min.js package/js/localforage.min.js
+          cp mkxp-web/build/js/drive.js package/js/drive.js
+          cp mkxp-web/build/js/dpad.js package/js/dpad.js
+          cp mkxp-web/build/js/webbgm.js package/js/webbgm.js
+
+          cp mkxp-web/build/gameasync/mapping.js package/gameasync/mapping.js
+          cp mkxp-web/build/gameasync/bitmap-map.js package/gameasync/bitmap-map.js
+          
+          cp mkxp-web/build/manifest.webmanifest package/manifest.webmanifest
+          cp mkxp-web/build/sw.js package/sw.js
+
+          (
+            cd package
+            zip -r ../mkxp-web-package.zip .
+          )
+
           unzip -l mkxp-web-package.zip
 
       - name: Upload engine artifact
