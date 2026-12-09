@@ -26,23 +26,20 @@ jobs:
       - name: Show engine size
         run: ls -la mkxp-web/build/mkxp.wasm mkxp-web/build/mkxp.js
 
-           - name: Build distribution ZIP
+      - name: Build distribution ZIP
         shell: bash
         run: |
           set -euo pipefail
-
           mkdir -p gameasync
           cp mkxp-web/build/index.html index.html
           cp mkxp-web/build/mkxp.js mkxp.js
           cp mkxp-web/build/mkxp.wasm mkxp.wasm
           cp mkxp-web/extra/rgss.rb gameasync/rgss.rb
-
           zip mkxp-web-package.zip \
             index.html \
             mkxp.js \
             mkxp.wasm \
             gameasync/rgss.rb
-
           unzip -l mkxp-web-package.zip
 
       - name: Upload engine artifact
