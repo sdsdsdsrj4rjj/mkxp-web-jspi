@@ -1,13 +1,8 @@
 name: build-engine
 
-# Builds the WebAssembly engine (mkxp.wasm + mkxp.js) in the pinned Docker toolchain
-# and publishes it as an artifact. Runs on native amd64 runners (faster than the
-# emulated linux/amd64 build on Apple Silicon). The compiled engine is intentionally
-# NOT committed to the repo (see .gitignore) — download it from here instead.
-
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -31,6 +26,25 @@ jobs:
       - name: Show engine size
         run: ls -la mkxp-web/build/mkxp.wasm mkxp-web/build/mkxp.js
 
+      - name: Build distribution ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          cp mkxp-web/build/index.html index.html
+          cp mkxp-web/build/mkxp.js mkxp.js
+          cp mkxp-web/build/mkxp.wasm mkxp.wasm
+          mkdir -p gameasync
+          cp mkxp-web/build/gameasync/rgss.rb gameasync/rgss.rb
+
+          zip mkxp-web-package.zip \
+            index.html \
+            mkxp.js \
+            mkxp.wasm \
+            gameasync/rgss.rb
+
+          unzip -l mkxp-web-package.zip
+
       - name: Upload engine artifact
         uses: actions/upload-artifact@v4
         with:
@@ -38,4 +52,11 @@ jobs:
           path: |
             mkxp-web/build/mkxp.wasm
             mkxp-web/build/mkxp.js
+          if-no-files-found: error
+
+      - name: Upload ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mkxp-web-package
+          path: mkxp-web-package.zip
           if-no-files-found: error
