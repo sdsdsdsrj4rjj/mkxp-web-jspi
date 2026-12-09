@@ -43,8 +43,8 @@ jobs:
           cp mkxp-web/build/js/dpad.js package/js/dpad.js
           cp mkxp-web/build/js/webbgm.js package/js/webbgm.js
 
-          cp mkxp-web/build/gameasync/mapping.js package/gameasync/mapping.js
-          cp mkxp-web/build/gameasync/bitmap-map.js package/gameasync/bitmap-map.js
+          # cp mkxp-web/build/gameasync/mapping.js package/gameasync/mapping.js
+          # cp mkxp-web/build/gameasync/bitmap-map.js package/gameasync/bitmap-map.js
           
           cp mkxp-web/build/manifest.webmanifest package/manifest.webmanifest
           cp mkxp-web/build/sw.js package/sw.js
